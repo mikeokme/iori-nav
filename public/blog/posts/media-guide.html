@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>影音与媒体分组实战：看片、存资源、找备份的正确姿势</title>
-  <meta name="description" content="视频平台、网盘下载、流媒体三条线的选型与收录判断标准，含本地媒体库进阶。">
+  <meta name="description" content="视频平台、网盘下载、流媒体三条线的选型与收录判断标准；附下载与转码的合规边界、H.264 与 H.265 取舍、码率与分辨率匹配表，以及压缩、抽音频、字幕合成的实操流程。">
   <link rel="canonical" href="https://821066.xyz/blog/posts/media-guide.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/tailwind.min.css">
@@ -25,38 +25,110 @@
     </nav>
 
     <div class="leading-7 text-[15px]"><h1 class='text-2xl sm:text-3xl font-bold mb-3'>影音与媒体分组实战：看片、存资源、找备份的正确姿势</h1>
-<p class='my-2'>站内「影音与媒体」分组下有 12 条链接，覆盖视频平台、网盘与下载、流媒体三条线。这篇讲清楚每条线选哪个站、什么场景下选，并附上我们收录它们时的判断标准。</p>
+<p class='my-2'>站内「影音与媒体」分组下有 12 条链接，覆盖视频平台、网盘与下载、流媒体三条线。这篇讲清每条线选哪个站、什么场景下选，附上收录判断标准；后半篇往实操走：下载、转码、压到目标大小、抽音频、合字幕怎么做，以及哪些边界不能踩。</p>
 <h2 class='mt-8 mb-3 text-xl font-bold'>视频平台：国内看日常，外网看教程</h2>
-<p class='my-2'>「视频平台」子类共 8 个入口，我们的使用习惯按场景分两档：</p>
+<p class='my-2'>「视频平台」子类共 8 个入口，按场景分两档：</p>
 <ul class='list-disc pl-5 space-y-1.5 my-2'>
-<li><strong>国内日常</strong>：B 站（bilibili.com）与腾讯视频（v.qq.com）承担 90% 的场景。B 站的分区生态最全，教程、影视、直播都有；腾讯视频胜在国产剧版权。</li>
-<li><strong>外网生态</strong>：YouTube 是教程类内容的最大池子，站内还单列了「YouTube 教程频道」（科技共享方向），属于我们筛过质量的订阅级入口。</li>
+<li><strong>国内日常</strong>：B 站（bilibili.com）与腾讯视频（v.qq.com）承担 90% 的场景，前者分区生态全，后者胜在国产剧版权。</li>
+<li><strong>外网生态</strong>：YouTube 是教程类内容最大的池子，站内另单列了「YouTube 教程频道」（科技共享方向），是我们筛过质量的订阅级入口。</li>
 </ul>
-<p class='my-2'>使用习惯提示：看外网平台前先确认网络方案（见本站「网络与安全」分组），固定一套方案别来回换，稳定性优先。看技术视频时顺手记笔记的习惯，直接套用 <a href=\"https://821066.xyz/blog/posts/note-taking-knowledge-base.html\" target=\"_blank\" rel=\"noopener\" class='text-blue-600 dark:text-blue-400 hover:underline'>知识库与笔记体系</a> 里的方法。</p>
+<p class='my-2'>看外网平台前先确认网络方案（见「网络与安全」分组），固定一套别来回换；看技术视频时顺手记笔记，方法见 <a href="https://821066.xyz/blog/posts/note-taking-knowledge-base" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>个人知识库怎么搭才不烂尾：存、连、取三件事</a>。</p>
 <h2 class='mt-8 mb-3 text-xl font-bold'>网盘与下载：搜索是入口，分享是出口</h2>
-<p class='my-2'>「网盘与下载」子类 3 个站，动线很清楚：</p>
-<p class='my-2'>1. <strong>找资源</strong>：先用「网盘搜索」（yiso.fun）这类聚合站搜，它把散在各大网盘里的资源索引进来，省掉逐平台找；</p>
-<p class='my-2'>2. <strong>传资源</strong>：「免费分享盘」（bestfile.io）适合给非网盘用户发文件——对方无需注册即可下载，做交付、发资料时比网盘链接体验好很多；</p>
+<p class='my-2'>「网盘与下载」子类 3 个站：</p>
+<p class='my-2'>1. <strong>找资源</strong>：先用「网盘搜索」（yiso.fun）这类聚合站，它把散在各网盘的资源索引起来；</p>
+<p class='my-2'>2. <strong>传资源</strong>：「免费分享盘」（bestfile.io）对方无需注册即可下载，做交付比网盘链接体验好；</p>
 <p class='my-2'>3. <strong>临时存放</strong>：「云盘」（storage.to）这类短时效存储适合一次性传大文件。</p>
-<p class='my-2'>我们的标准：网盘搜索站看索引新鲜度，一个搜索站如果索引半年不更新就会被换掉；分享盘则看限速与存活率。</p>
+<p class='my-2'>标准：网盘搜索站看索引新鲜度，半年不更新就换掉；分享盘看限速与存活率。</p>
 <h2 class='mt-8 mb-3 text-xl font-bold'>流媒体：一个入口足够</h2>
-<p class='my-2'>「流媒体」子类目前只收录「环球巴士」一个站。原因很简单：这类站点合规风险高、更换频率高，我们宁缺毋滥，只留一个实测稳定可用的入口，失效了再替换。如果你手头有更好的流媒体入口，走「联系我们」报给我们，验证后收录。</p>
-<h2 class='mt-8 mb-3 text-xl font-bold'>进阶：把媒体库搬进家里</h2>
-<p class='my-2'>视频平台解决「看」，本地媒体库解决「存 + 随时看」：家庭小主机跑一套自托管媒体服务（转码、刮削、多端播放），素材永久归自己所有。一台 4 核 8G 小主机能跑什么、怎么配，见站内 <a href=\"https://821066.xyz/blog/posts/self-hosted-services.html\" target=\"_blank\" rel=\"noopener\" class='text-blue-600 dark:text-blue-400 hover:underline'>自托管服务指南</a>。</p>
-<h2 class='mt-8 mb-3 text-xl font-bold'>一句话原则</h2>
-<p class='my-2'>视频看平台生态、资源靠搜索聚合、交付用免注册分享盘、长期素材自托管——四条线各司其职，不必全下全存。</p>
+<p class='my-2'>「流媒体」子类目前只收「环球巴士」一个站。这类站点合规风险高、更换频率高，宁缺毋滥，只留一个实测稳定的入口，失效再换。有更好的入口走「联系我们」，验证后收录。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>进阶：把媒体库搬回家</h2>
+<p class='my-2'>视频平台解决「看」，本地媒体库解决「存 + 随时看」：家庭小主机跑一套自托管媒体服务（转码、刮削、多端播放），素材永久归自己。一台 4 核 8G 小主机能跑什么，见 <a href="https://821066.xyz/blog/posts/self-hosted-services" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>自托管服务指南</a>。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>下载与转码的合规边界：先划三条线</h2>
+<p class='my-2'>讲工具前先把边界说清楚，方向定错全是白干：</p>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li><strong>自己的内容随便处理</strong>。自己拍的、自己录的会议、买了并允许离线保存的课程，下载、转码、剪辑、归档都行。</li>
+<li><strong>公开授权的按授权范围来</strong>。CC BY、CC BY-NC 这类协议要看清「是否允许商用」「是否要求署名」，转载时把署名和协议链接一起带上。「学习参考」不是挡箭牌，把整部作品二次上传到公开平台就已经越界。</li>
+<li><strong>明确禁止下载的，不做</strong>。绝大多数付费流媒体平台的用户协议都写明禁止下载、禁止绕过 DRM，破解 DRM 本身在多数司法辖区就是独立违法事由，跟「我只是自己看」无关。</li>
+</ul>
+<p class='my-2'>一句实话：yt-dlp 这类工具本身是合法的开源项目，问题不在工具，在你要下什么、下完干什么。内部培训录像、明确标注可下载的公开课可以放心处理；影视剧、付费课程、会员专享内容不要碰。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>格式选择实操：H.264 还是 H.265</h2>
+<p class='my-2'>转码第一个决策是编码格式，经验值很稳定：</p>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li><strong>H.264（AVC）</strong>：兼容性无敌，十年内的手机、电视、投影、车载屏和网页播放器都直接吃。同画质体积比 H.265 大 30%~50%。给别人发、要投屏，选它。</li>
+<li><strong>H.265（HEVC）</strong>：同画质省 30%~50% 体积，代价是兼容性——老设备、部分安卓机和某些浏览器解不了，Windows 还要装 HEVC 扩展。只在自己设备里看、且都支持时用它。</li>
+<li><strong>AV1</strong>：效率更好、开源无专利费，但编码慢，硬解还集中在较新的显卡和电视上。实际用法是「下到的 AV1 源转成 H.264 再看」，而不是自己压 AV1。</li>
+<li><strong>VP9</strong>：主要出现在网页端，本地归档不用考虑。</li>
+</ul>
+<p class='my-2'>音频轨不用纠结：AAC 是默认答案，立体声 128~192 kbps 够用；要保留 5.1 就上 AAC 384 kbps 或 copy 不转。字幕两种处理——软字幕用 MKV 装 SRT/ASS，可开关；硬字幕用 ffmpeg 的 subtitles 滤镜，画质二次损失，只在必须发给不会挂字幕的人时用。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>码率与分辨率的匹配：一张能直接用的表</h2>
+<p class='my-2'>压缩效果八成取决于码率：给高了浪费空间，给低了满屏色块。下表按 H.264、常规影视（24~30 fps）给区间，动画类可再降 20%：</p>
+<table class='w-full text-sm my-4 border-collapse'>
+<thead><tr class='bg-gray-100 dark:bg-gray-800'>
+<th class='border border-gray-300 dark:border-gray-600 px-2 py-1 text-left'>分辨率</th>
+<th class='border border-gray-300 dark:border-gray-600 px-2 py-1 text-left'>H.264 视频码率</th>
+<th class='border border-gray-300 dark:border-gray-600 px-2 py-1 text-left'>H.265 视频码率</th>
+<th class='border border-gray-300 dark:border-gray-600 px-2 py-1 text-left'>典型用途</th>
+</tr></thead>
+<tbody>
+<tr><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>480p</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>0.8~1.2 Mbps</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>0.5~0.8 Mbps</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>老设备、纯讲解视频</td></tr>
+<tr><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>720p</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>1.5~2.5 Mbps</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>1~1.8 Mbps</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>手机看、内部培训</td></tr>
+<tr><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>1080p</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>3~6 Mbps</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>2~4 Mbps</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>日常归档、投屏</td></tr>
+<tr><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>2K/1440p</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>8~12 Mbps</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>5~8 Mbps</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>大屏、素材保留</td></tr>
+<tr><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>4K</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>20~35 Mbps</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>12~20 Mbps</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>自家大屏、长期归档</td></tr>
+</tbody>
+</table>
+<p class='my-2'>换算比记数字有用：<strong>目标体积（MB）≈ 总码率（Mbps）× 时长（秒）÷ 8</strong>。反推时先扣音频（192 kbps 约合 0.19 Mbps）。举例：一小时 1080p 想要 1.5 GB，1.5×1024×8÷3600 ≈ 3.4 Mbps，扣音频后约 3.2 Mbps，正落在上表区间。</p>
+<p class='my-2'>两个常被忽略的参数：帧率不降就别指望码率能砍多少，24/30 fps 没必要转 60 fps；关键帧间隔（GOP）默认 250 帧，设太小体积暴涨。压不动时先降分辨率再降码率，观感损失更小。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>常见场景流程：三套固定动作</h2>
+<h3 class='mt-6 mb-2 text-base font-semibold'>场景一：把视频压到指定大小</h3>
+<p class='my-2'>发邮件、传表单、上传系统，常遇到「必须小于 100 MB」这类硬要求。两步：先用上面的公式算码率，再用两遍编码（two-pass）逼近目标。ffmpeg 写法：</p>
+<p class='my-2'><code class='px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-sm'>ffmpeg -i in.mp4 -c:v libx264 -b:v 1200k -pass 1 -an -f mp4 /dev/null</code>，第一遍只分析不产出；第二遍换成 <code class='px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-sm'>-pass 2 -c:a aac -b:a 128k out.mp4</code>。单遍编码（CRF，如 <code class='px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-sm'>-crf 23</code>）画质更稳但体积不可控，交付场景用两遍更靠谱。Windows 上第一遍的 <code class='px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-sm'>/dev/null</code> 要写成 <code class='px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-sm'>NUL</code>，我第一次就踩了。</p>
+<p class='my-2'>不想碰命令行，HandBrake 图形界面有「目标文件大小」一栏，填 100 MB 它自动算码率，勾上 two-pass 即可。压完看一眼实际体积和前三分钟画面。</p>
+<h3 class='mt-6 mb-2 text-base font-semibold'>场景二：从视频里提取音频</h3>
+<p class='my-2'>会议录像只要声音、课程想转播客、素材里要一段环境音，都走这条线。原则是能 copy 就 copy：<code class='px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-sm'>ffmpeg -i in.mp4 -vn -c:a copy out.m4a</code>，几秒完成且无损。源音频是 AC3 之类不通用格式时，转成 AAC：<code class='px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-sm'>-c:a aac -b:a 192k</code>。</p>
+<h3 class='mt-6 mb-2 text-base font-semibold'>场景三：字幕合成与时间轴校正</h3>
+<p class='my-2'>字幕有三条路径，选错会白折腾：<strong>内封</strong>（<code class='px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-sm'>-c:s mov_text</code> 塞进 MP4，MKV 可直接装 ASS）保留样式、可开关，体积几乎不增；<strong>外挂</strong>（同名 .srt 同目录）最灵活，改字不用重压；<strong>烧录</strong>（<code class='px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-sm'>-vf subtitles=sub.srt</code>）只在不支持外挂的环境用，压完改不了。</p>
+<p class='my-2'>时间轴对不上多半是片源版本不同（导演剪辑版多出片头）。用 Subtitle Edit 或 Aegisub 的「整体平移」，输入偏移秒数一次性对齐，比逐条改快得多。语音识别生成的字幕一定要人工过一遍，专有名词和数字错得最离谱——把「三百二十万」写成「320 万」可以接受，写成「32 万」就是事故。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>工具组合推荐与踩坑记录</h2>
+<p class='my-2'>固定搭配，按使用频率排：</p>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li><strong>yt-dlp</strong>：命令行下载器，支持上千个站点，能选清晰度、只下音频、断点续传。Windows 下用官网的独立可执行文件，别用来路不明的打包版。常用参数 <code class='px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-sm'>-f "bv*[height&lt;=1080]+ba"</code> 限定 1080p 并合并音视频。</li>
+<li><strong>ffmpeg</strong>：转码、抽音频、压字幕、切片、拼段全靠它。新手只需要记住 <code class='px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-sm'>-i 输入 -c:v 视频编码 -c:a 音频编码 输出</code> 这一条骨架。</li>
+<li><strong>HandBrake</strong>：不想写命令时的图形化方案，预设（Fast 1080p30、HQ 1080p30）已经能覆盖八成场景。</li>
+<li><strong>MKVToolNix</strong>：只封装不重编码，换容器、加字幕轨、拆音轨几秒完成。</li>
+<li><strong>VLC / PotPlayer</strong>：播放兼验收，能播、能拖、字幕正常才算完成。</li>
+</ul>
+<p class='my-2'>踩过的坑按痛感排序：把 H.265 文件发给用老安卓机的同事，对方黑屏只有声音，重压一遍 H.264，白干两小时；压会议录像时忘了 <code class='px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-sm'>-map 0</code>，多音轨只剩第一条；字幕烧录用了 <code class='px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-sm'>-c:v copy</code>，滤镜不生效还不报错，白等半小时。三条都写进操作备忘，动手前扫一眼。</p>
 <h2 class='mt-8 mb-3 text-xl font-bold'>下载前的质量判断：四个信号</h2>
 <p class='my-2'>拿到一个资源链接，下载前花十秒看四个信号：</p>
 <ul class='list-disc pl-5 space-y-1.5 my-2'>
-<li><strong>索引新鲜度</strong>：搜索站的索引半年没更新，资源大概率已失效或只剩空壳；</li>
-<li><strong>来源可信度</strong>：资源原始出处是否明确（发布页、作者主页），纯「转手盘」直接放弃；</li>
-<li><strong>文件完整性</strong>：列表里有没有完整大小/分卷信息，只有「网盘秒传」字样的警惕；</li>
+<li><strong>索引新鲜度</strong>：搜索站半年没更新，资源大概率已失效或只剩空壳；</li>
+<li><strong>来源可信度</strong>：原始出处是否明确（发布页、作者主页），纯「转手盘」直接放弃；</li>
+<li><strong>文件完整性</strong>：有没有完整大小/分卷信息，只有「网盘秒传」字样的警惕；</li>
 <li><strong>合规边界</strong>：影视版权类资源只做学习参考用途，商用、二次分发前先把版权状态查清。</li>
 </ul>
 <p class='my-2'>四个信号里有两个不对，就换下一个候选，别在一个资源上耗时间。</p>
 <h2 class='mt-8 mb-3 text-xl font-bold'>看片习惯：学习型和消耗型分开</h2>
-<p class='my-2'>同是看视频，技术教程和生活内容用两套习惯：教程类固定 1.25 倍速起步、边看边记要点（记法见 <a href=\"https://821066.xyz/blog/posts/note-taking-knowledge-base.html\" target=\"_blank\" rel=\"noopener\" class='text-blue-600 dark:text-blue-400 hover:underline'>知识库笔记体系</a>），看完 10 分钟内写三行「今天学到了什么」；消耗型内容不设笔记义务，但限定在通勤、吃饭等固定时段。两拨视频混着看，效率感会被稀释。</p>
-<p class='my-2'>*本文 2026-11-12 更新 · 站内链接时效以官方/站点状态为准，失效请反馈联系我们*</p></div>
+<p class='my-2'>同是看视频，技术教程和生活内容用两套习惯。教程类 1.25 倍速、边看边记要点，看完 10 分钟内写三行「今天学到了什么」，记法见 <a href="https://821066.xyz/blog/posts/note-taking-knowledge-base" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>知识库与笔记体系</a>；消耗型内容不设笔记义务，但限定在通勤、吃饭等固定时段。两拨混着看，效率感会被稀释。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>存储与归档：先把这笔账算清</h2>
+<p class='my-2'>媒体文件最大的开销不是下载，是存储。一小时 1080p 归档约 1.5~2.5 GB，一年每周存两部片子就是 150~250 GB。三个决定要提前做：</p>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li><strong>分层存</strong>：常看的放固态，归档的放机械盘，冷备放外置硬盘。</li>
+<li><strong>算冗余成本</strong>：重要素材留两份，空间按两倍算。靠压得更狠省空间是永久损失画质。</li>
+<li><strong>别用网盘当唯一副本</strong>：分享盘、短时效云盘适合中转不适合归档，链接失效就能让收藏清零。</li>
+</ul>
+<p class='my-2'>目录按「类型/年份/片名」三级，文件名带分辨率和编码，例如「讲座-AI工作流-1080p-h264.mp4」，迁移时不用逐个打开确认。备份见 <a href="https://821066.xyz/blog/posts/personal-data-backup-sync" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>个人数据备份与同步：3-2-1 原则怎么落地</a>。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>一句话原则</h2>
+<p class='my-2'>视频看平台生态、资源靠搜索聚合、交付用免注册分享盘、长期素材自托管——四条线各司其职，不必全下全存。转码只记住一句：<strong>先想清楚这文件给谁看，再决定编码和码率</strong>，剩下的都是查表。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>相关导航</h2>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li><a href="https://821066.xyz/blog/posts/self-hosted-services" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>个人自托管服务指南：一台小主机上值得跑什么</a></li>
+<li><a href="https://821066.xyz/blog/posts/note-taking-knowledge-base" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>个人知识库怎么搭才不烂尾：存、连、取三件事</a></li>
+<li><a href="https://821066.xyz/blog/posts/personal-data-backup-sync" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>个人数据备份与同步：3-2-1 原则怎么落地</a></li>
+</ul>
+<p class='my-2'>——醉生梦死导航维护者</p>
+<p class='my-2'>*本文 2026-11-29 更新 · 站内链接时效以官方/站点状态为准，失效请反馈联系我们*</p></div>
+    <p class="mt-8 text-sm"><a href="/blog/" class="text-blue-600 dark:text-blue-400 hover:underline">← 返回博客列表</a> · <a href="/" class="text-blue-600 dark:text-blue-400 hover:underline">醉生梦死导航首页</a></p>
     <footer class="mt-12 pt-6 border-t border-gray-200 dark:border-gray-700 text-sm text-gray-500 dark:text-gray-400">
       <div class="flex flex-wrap gap-x-4 gap-y-1">
         <a href="/" class="hover:text-blue-600">首页</a>

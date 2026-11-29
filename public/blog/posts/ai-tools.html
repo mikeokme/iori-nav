@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>AI 工具挑选指南：先定场景，再挑工具</title>
-  <meta name="description" content="站内 AI 分组的四个使用场景（写材料/查资料/出图/玩模型）与工具搭配、成本与数据边界策略。">
+  <meta name="description" content="站内 AI 分组的四个使用场景（写材料/查资料/出图/玩模型）与工具搭配；附按任务选工具的对照表、免费与付费的真实界限、提示词四段写法、幻觉/版权/隐私的核验习惯。">
   <link rel="canonical" href="https://821066.xyz/blog/posts/ai-tools.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/tailwind.min.css">
@@ -25,16 +25,16 @@
     </nav>
 
     <div class="leading-7 text-[15px]"><h1 class='text-2xl sm:text-3xl font-bold mb-3'>AI 工具挑选指南：先定场景，再挑工具</h1>
-<p class='my-2'>站内「AI助手」和「AI创作与模型」两个分组共 20 个链接，覆盖对话、搜索、图像生成、模型平台四类。这篇不堆参数，只讲什么场景配什么工具、为什么这么配，全部基于本站实际收录的站点。先读一遍 <a href=\"https://821066.xyz/blog/posts/ai-assistants-comparison-guide.html\" target=\"_blank\" rel=\"noopener\" class='text-blue-600 dark:text-blue-400 hover:underline'>AI 助手对比指南</a> 了解各助手差异，再回来按场景锁定。</p>
+<p class='my-2'>站内「AI助手」和「AI创作与模型」两个分组共 20 个链接，覆盖对话、搜索、图像生成、模型平台四类。这篇不堆参数，只讲什么场景配什么工具。先读一遍 <a href="https://821066.xyz/blog/posts/ai-assistants-comparison-guide" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>AI 助手对比指南</a> 了解各助手差异，再回来按场景锁定。后半篇讲更实用的：按任务选工具、免费与付费的界限、提示词套路，以及怎么核验 AI 的输出。</p>
 <h2 class='mt-8 mb-3 text-xl font-bold'>场景一：写材料、做汇总 → 对话助手为主力</h2>
 <p class='my-2'>站内「对话助手」子类有 10 个入口，日常写汇报、改文案、拆长文，任选主力即可。搭配建议：</p>
 <ul class='list-disc pl-5 space-y-1.5 my-2'>
 <li><strong>长文精读/提炼</strong>：把原文喂给对话助手要分段，超过模型上下文就拆，拆的时候保留章节编号，让输出能对回原文位置；</li>
 <li><strong>多任务并行</strong>：不同工具不同语气，正式汇报与头脑风暴建议分开开，避免风格串味；</li>
-<li><strong>写出来像不像人话</strong>：AI 写的材料常有「AI 味」，改稿时的去味技巧见站内 <a href=\"https://821066.xyz/blog/posts/ai-writing-pitfalls.html\" target=\"_blank\" rel=\"noopener\" class='text-blue-600 dark:text-blue-400 hover:underline'>AI 写作避坑指南</a>。</li>
+<li><strong>写出来像不像人话</strong>：AI 写的材料常有「AI 味」，改稿时的去味技巧见站内 <a href="https://821066.xyz/blog/posts/ai-writing-pitfalls" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>AI 写作避坑指南</a>。</li>
 </ul>
 <h2 class='mt-8 mb-3 text-xl font-bold'>场景二：查资料要准 → AI 搜索 + 官方源双验证</h2>
-<p class='my-2'>「AI搜索」和「知识与研究」子类收的是带引用、可溯源的检索入口。AI 检索最大的坑是「幻觉式引用」：看着像真的，点进去根本不是那个文件。本站的用法是固定两步：AI 检索定位 → 回到官方源核对。查政策、查数据、查标准号，务必以官方源为准——水利业务站点怎么查官方源，直接看 <a href=\"https://821066.xyz/blog/posts/water-government-info-guide.html\" target=\"_blank\" rel=\"noopener\" class='text-blue-600 dark:text-blue-400 hover:underline'>水利政务资源导览</a>。</p>
+<p class='my-2'>「AI搜索」和「知识与研究」子类收的是带引用、可溯源的检索入口。AI 检索最大的坑是「幻觉式引用」：看着像真的，点进去根本不是那个文件。本站的用法是固定两步：AI 检索定位 → 回到官方源核对。查政策、查数据、查标准号，务必以官方源为准——水利业务站点怎么查官方源，直接看 <a href="https://821066.xyz/blog/posts/water-government-info-guide" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>水利政务资源导览</a>。</p>
 <h2 class='mt-8 mb-3 text-xl font-bold'>场景三：出图 → 图像生成子类，按用途分三档</h2>
 <p class='my-2'>「图像生成」子类按用途分档用：</p>
 <ul class='list-disc pl-5 space-y-1.5 my-2'>
@@ -42,24 +42,89 @@
 <li><strong>概念草图 / moodboard</strong>：随便造，重点是快，别在工具选择上耗时；</li>
 <li><strong>人物类</strong>：对真实度要求高的场景，选带身份一致性的入口，同一角色多帧不崩脸。</li>
 </ul>
-<p class='my-2'>入门细节（提示词怎么写、风格怎么固定）见 <a href=\"https://821066.xyz/blog/posts/ai-image-generation-beginner-guide.html\" target=\"_blank\" rel=\"noopener\" class='text-blue-600 dark:text-blue-400 hover:underline'>AI 图像生成入门指南</a>。</p>
+<p class='my-2'>入门细节（提示词怎么写、风格怎么固定）见 <a href="https://821066.xyz/blog/posts/ai-image-generation-beginner-guide" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>AI 图像生成入门指南</a>。</p>
 <h2 class='mt-8 mb-3 text-xl font-bold'>场景四：玩模型 → 模型平台 + Hugging Face</h2>
-<p class='my-2'>「模型平台」子类以 Hugging Face 为主入口。日常下载开源模型、看评测榜单、找 demo，一站够用。搭配「AI开发平台」子类做部署实验：先 demo 跑通再上服务器，省资源。模型下多了之后怎么管理、怎么避免版本混乱，参考 <a href=\"https://821066.xyz/blog/posts/personal-data-backup-sync.html\" target=\"_blank\" rel=\"noopener\" class='text-blue-600 dark:text-blue-400 hover:underline'>个人数据备份与同步</a> 里文件组织的思路。</p>
-<h2 class='mt-8 mb-3 text-xl font-bold'>把工具串成工作流</h2>
-<p class='my-2'>单个工具解决单点问题，工作流才省时间：录音/会议 → 转写 → 摘要 → 纪要/周报这条线怎么搭，见站内 <a href=\"https://821066.xyz/blog/posts/ai-workflow-automation.html\" target=\"_blank\" rel=\"noopener\" class='text-blue-600 dark:text-blue-400 hover:underline'>AI 工作流实操</a>；纯办公侧的自动化见 <a href=\"https://821066.xyz/blog/posts/automate-repetitive-work.html\" target=\"_blank\" rel=\"noopener\" class='text-blue-600 dark:text-blue-400 hover:underline'>重复工作自动化</a>。</p>
-<h2 class='mt-8 mb-3 text-xl font-bold'>一句原则</h2>
-<p class='my-2'>工具不是越多越好，是每个场景锁一个主力 + 一个备份。把主力用到熟，比收藏一百个试三个强。</p>
-<h2 class='mt-8 mb-3 text-xl font-bold'>成本与账号策略：主力一个，免费档兜底</h2>
-<p class='my-2'>对话助手类工具多数「免费档够用、重度才付费」。我们的策略是：</p>
+<p class='my-2'>「模型平台」子类以 Hugging Face 为主入口。日常下载开源模型、看评测榜单、找 demo，一站够用。搭配「AI开发平台」子类做部署实验：先 demo 跑通再上服务器，省资源。模型下多了之后怎么管理、怎么避免版本混乱，参考 <a href="https://821066.xyz/blog/posts/personal-data-backup-sync" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>个人数据备份与同步</a> 里文件组织的思路。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>按任务选工具：一张对照表</h2>
+<p class='my-2'>上面按站内分组讲，落到手上的活又是另一套分法。下表是我们每天实际在用的对应关系：</p>
+<table class='w-full text-sm my-4 border-collapse'>
+<thead><tr class='bg-gray-100 dark:bg-gray-800'>
+<th class='border border-gray-300 dark:border-gray-600 px-2 py-1 text-left'>任务</th>
+<th class='border border-gray-300 dark:border-gray-600 px-2 py-1 text-left'>该用什么</th>
+<th class='border border-gray-300 dark:border-gray-600 px-2 py-1 text-left'>容易翻车的点</th>
+</tr></thead>
+<tbody>
+<tr><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>写汇报、改文案、润色</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>通用对话助手，长文本能力优先</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>AI 味、编数字，事实必须自己回填</td></tr>
+<tr><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>画示意图、封面、配图</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>文生图模型，文字标签后期加</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>图里的中文几乎必错，别让它写字</td></tr>
+<tr><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>中英互译、读外文资料</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>对话助手直译，专业术语先给词表</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>自创译名、漏译表格里的短句</td></tr>
+<tr><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>写脚本、改配置、读报错</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>偏代码能力的助手或专用编程工具</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>调不存在的库和参数，必须跑一遍</td></tr>
+<tr><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>读长文、会议记录、合同</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>带文件上传、上下文长的助手</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>超长文档被截断，后半段没进摘要</td></tr>
+<tr><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>查资料、查政策、查标准</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>带引用的 AI 搜索 + 官方源复核</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>幻觉引用，链接点开是另一篇</td></tr>
+<tr><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>批处理表格、改文件名</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>让模型写脚本，别让它一条条改</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>手改几十条容易错行，脚本可复跑</td></tr>
+<tr><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>涉密材料、图纸、台账</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>本地部署模型，或干脆不用 AI</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>上传即出境，事后无法撤回</td></tr>
+</tbody>
+</table>
+<p class='my-2'>最要紧的是最后一行：前七行选错顶多返工，最后一行选错是事故。判断标准很简单——<strong>这份材料能不能贴到公司公告栏上</strong>，能贴的可以用在线工具，不能贴的只走本地。</p>
+<p class='my-2'>还有一条反直觉的经验：任务越具体，越不需要挑工具。写一段正则、解释一段报错、把一段话改短，主流助手之间差距小到可以忽略；真正拉开差距的是你有没有把上下文给全。花十分钟挑工具，不如花十分钟把需求写清楚。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>免费与付费的真实界限</h2>
+<p class='my-2'>各家定价页写的「免费」和实际能用的「免费」不是一回事。踩过一圈之后，我们把限制归成四类：</p>
 <ul class='list-disc pl-5 space-y-1.5 my-2'>
-<li>主力工具选免费档限制最宽松的一个，日常 80% 的量在免费额度内消化；</li>
-<li>付费只买「主力」的额度，备份工具永远留免费档——主力挂了或有数据敏感场景时切换；</li>
-<li>多账号、多工具轮换省额度的玩法不做：风格串味、引用追溯断档，不划算。</li>
+<li><strong>次数限制</strong>：每天或每几小时若干条消息。这类工具最适合当备用。</li>
+<li><strong>能力限制</strong>：免费档给的是小模型或旧模型，长文、复杂推理、代码能力弱一档。同一个界面，免费和付费可能是两个东西。</li>
+<li><strong>功能限制</strong>：文件上传、联网搜索、图像理解、导出、API 常被单独锁住。靠长文精读吃饭的人，文件上传被锁等于工具不可用。</li>
+<li><strong>条款限制</strong>：免费档常默认「对话可用于改进服务」，付费档才能关。这条跟钱无关，跟数据边界有关。</li>
 </ul>
-<p class='my-2'>数据边界要提前定好：工程图纸扫描件、公司台账、涉密项目材料，默认不进任何在线模型；这类材料走本地部署（见 <a href=\"https://821066.xyz/blog/posts/self-hosted-services.html\" target=\"_blank\" rel=\"noopener\" class='text-blue-600 dark:text-blue-400 hover:underline'>自托管服务指南</a> 的模型一节），能进在线工具的只有脱敏后的通用文本。</p>
+<p class='my-2'>反过来，付费也不等于都值。真正值得付的只有两种：每天在用的主力，以及解锁某个具体能力的那一档（比如长上下文读完整本规范、图像理解看图纸照片）。为「以后可能用到」的高级功能付费，是最常见的浪费——订阅三个月，用过两次。</p>
+<p class='my-2'>付款方式也有讲究：先按月付跑两个月，确认每周都在用再转年付。年付省下的那点钱，抵不上一个半年用不上的订阅。</p>
+<p class='my-2'>我们自己的账很好算：主力一个付费，其余全走免费档。换工具的触发条件写死两条——连续两周主力在关键任务上明显不够用，或者涨价超过心理线。不因为「出了新版」就换，迁移成本比订阅费贵得多。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>提示词写法的通用套路</h2>
+<p class='my-2'>网上那些「万能提示词模板」大多是同几句话换皮。稳定的写法只有四段，按顺序写完基本不用改：</p>
+<ol class='list-decimal pl-6 space-y-1.5 my-2'>
+<li><strong>角色与场景</strong>：一句话交代「你是谁、给谁写、用来干什么」。「你是施工单位的技术员，给监理写本周进度说明」比「帮我写个周报」强十倍。</li>
+<li><strong>输入与约束</strong>：素材直接贴进去，别让它猜。约束写成硬指标：多少字、几条、必须包含哪几个数据、哪些词不许出现。</li>
+<li><strong>输出格式</strong>：明确要表格还是段落、要不要小标题。要表格就贴一个两行示例表头，比描述十句有效。</li>
+<li><strong>验收标准</strong>：加一句「信息不足时先列出缺什么再写」，能挡掉一大半编造。</li>
+</ol>
+<p class='my-2'>三个实操细节：一是<strong>一次只改一个变量</strong>，同一份提示词改三处，你不知道是哪处起了作用；二是<strong>把好用的提示词存下来</strong>，按任务命名放进笔记，下次只换素材；三是<strong>长任务分段</strong>，先列提纲、你确认、再逐节展开，一次要一万字的结果往往是一万字废话。</p>
+<p class='my-2'>还有一个反常识的点：<strong>示例比形容词有用</strong>。「语气专业一点」模型只能靠猜；贴一段满意的旧稿说「按这个句长和收尾方式写」，效果立刻不一样。这和 <a href="https://821066.xyz/blog/posts/ai-writing-pitfalls" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>AI 写作避坑指南</a> 里讲的是同一个道理。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>AI 输出的核验习惯：三类错误各有各的查法</h2>
+<p class='my-2'>用得越久越会发现，AI 的错误不是随机的，而是集中在三类：</p>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li><strong>幻觉：编事实、编号码、编引用</strong>。特征是「太具体」——精确到小数点的数据、完整的标准号、带页码的引文，越具体越要查。查法固定：数字、编号、人名、文号一律回原始出处核对，核不到就删掉，别改成模糊表述蒙过去。写材料时把带数字的句子单独挑出来过一遍，五分钟能查完。</li>
+<li><strong>版权：训练数据的痕迹</strong>。让它模仿某位在世作家的风格写商用文案，或直接生成某品牌 logo、某动漫角色，都有实际风险。我们的做法是：商用素材只用描述性提示词，不点名风格、不点名品牌、不点名具体人物；生成记录（提示词、日期、工具版本）留档，真出问题时能证明是独立创作。</li>
+<li><strong>隐私：上传即失控</strong>。对话内容可能被用于训练、被留存、被人工审阅。三条硬规矩：身份证号、手机号、银行账号脱敏后再贴；客户名称和项目编号换成代号；整份台账、图纸、合同不上传，只贴要处理的那一段。</li>
+</ul>
+<p class='my-2'>最后一类最容易被忽略：<strong>AI 会顺着你的话说</strong>。你问「这个方案是不是有问题」，它一定给你找出三个问题；你问「这样写行不行」，它一定说行并夸你两句。所以核验时要反问：「如果你是审稿人，这篇最可能被挑的三处是什么？」答案不一定准，但经常能戳中你自己也没底的地方。判断终究得自己做，AI 只是把「找问题」的成本降下来了。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>把工具串成工作流</h2>
+<p class='my-2'>单个工具解决单点问题，工作流才省时间：录音/会议 → 转写 → 摘要 → 纪要/周报这条线怎么搭，见站内 <a href="https://821066.xyz/blog/posts/ai-workflow-automation" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>AI 工作流实操</a>；纯办公侧的自动化见 <a href="https://821066.xyz/blog/posts/automate-repetitive-work" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>重复工作自动化</a>。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>成本与账号策略：主力一个，免费档兜底</h2>
+<p class='my-2'>账号越简单越好：主力一个付费、备份一个免费，其余不注册。多账号轮换省额度的玩法明确不做——对话历史分散在几个账号里，三个月后想找「上次那版提纲」根本找不回来，省下的额度抵不上这个损失。</p>
+<p class='my-2'>数据边界要提前定好：工程图纸扫描件、公司台账、涉密项目材料，默认不进任何在线模型；这类材料走本地部署（见 <a href="https://821066.xyz/blog/posts/self-hosted-services" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>自托管服务指南</a> 的模型一节），能进在线工具的只有脱敏后的通用文本。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>本地模型什么时候值得上</h2>
+<p class='my-2'>站内聊本地部署一般从「省订阅费」讲起，这理由其实最弱。真正值得上本地模型的场景只有三个：</p>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li><strong>材料不能出内网</strong>。图纸、台账、合同、报价，这类东西只要上传过一次就收不回来。本地跑一个 7B~14B 级别的模型做摘要、改写、翻译，效果比顶级在线模型差一档，但足够应付「把这段改通顺」「从这份纪要里提五条待办」这类活。</li>
+<li><strong>量特别大且重复</strong>。比如几百份 PDF 批量提取要素、几千行台账做归类，走 API 按量计费会比订阅贵，本地跑一晚上不要钱。</li>
+<li><strong>要固定行为</strong>。同一个提示词跑一万次，本地模型的输出稳定性比在线服务好——在线服务悄悄换模型版本是常事，你的提示词某天突然不好使了，多半就是这个原因。</li>
+</ul>
+<p class='my-2'>不值得上的场景也说清楚：日常写作、复杂推理、需要最新知识的问答，本地小模型明显吃力。硬件门槛上，8 GB 显存能舒服跑 7B~8B 的量化版，16 GB 可上 14B，再往上要 24 GB 显存或双卡；纯 CPU 也能跑，但慢到只适合批处理。怎么装、怎么选量化版本，见 <a href="https://821066.xyz/blog/posts/self-hosted-services" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>自托管服务指南</a> 那篇。</p>
 <h2 class='mt-8 mb-3 text-xl font-bold'>选 AI 搜索时的取舍：可溯源 &gt; 答案全</h2>
-<p class='my-2'>AI 搜索类产品里，「答得全」很容易、「答得可查」很难。选工具时把可溯源放第一位：能不能点开引用、引用是不是原始页（不是再转一层的中转站）、查不到的时候会不会老实说查不到。答案全但引用糊的入口，用来做头脑风暴可以，用来查文号、查参数、查资质，不行。</p>
-<p class='my-2'>*本文 2026-11-12 更新 · 工具推荐基于本站收录，链接随时可点回站内查看*</p></div>
+<p class='my-2'>AI 搜索类产品里，「答得全」很容易、「答得可查」很难。选工具时把可溯源放第一位：能不能点开引用、引用是不是原始页（不是再转一层的中转）、查不到的时候会不会老实说查不到。答案全但引用糊的入口，用来做头脑风暴可以，用来查文号、查参数、查资质，不行。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>三个常见误区</h2>
+<p class='my-2'>这几条按踩坑概率排：</p>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li><strong>把 AI 当搜索引擎用</strong>。问「某规范某条怎么规定」，答得像模像样，条文号却是拼的。搜索类问题永远先检索、再让 AI 帮你读检索结果，顺序反了就是在给自己埋雷。</li>
+<li><strong>迷信新模型</strong>。新版本发布当天就切过去，结果旧提示词失效、输出风格全变。稳妥做法是主力版本滞后一两个月再升，先拿旧任务回归测试一遍。</li>
+<li><strong>只留结果不留过程</strong>。生成完直接把文本拷进文档，提示词和素材全丢了。三个月后要改一处，只能从头再来。我们在文档末尾留一行「本节由 AI 起草、人工核改」加日期，既是留痕也是提醒。</li>
+</ul>
+<h2 class='mt-8 mb-3 text-xl font-bold'>相关导航</h2>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li><a href="https://821066.xyz/blog/posts/ai-workflow-automation" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>搭建个人 AI 工作流：从转写、纪要到文档生成的实操路径</a></li>
+<li><a href="https://821066.xyz/blog/posts/ai-image-generation-beginner-guide" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>AI 绘图工具入门：从写提示词到出图的完整流程</a></li>
+</ul>
+<p class='my-2'>——醉生梦死导航维护者</p>
+<p class='my-2'>*本文 2026-11-29 更新 · 工具推荐基于本站收录，链接随时可点回站内查看*</p></div>
+    <p class="mt-8 text-sm"><a href="/blog/" class="text-blue-600 dark:text-blue-400 hover:underline">← 返回博客列表</a> · <a href="/" class="text-blue-600 dark:text-blue-400 hover:underline">醉生梦死导航首页</a></p>
     <footer class="mt-12 pt-6 border-t border-gray-200 dark:border-gray-700 text-sm text-gray-500 dark:text-gray-400">
       <div class="flex flex-wrap gap-x-4 gap-y-1">
         <a href="/" class="hover:text-blue-600">首页</a>

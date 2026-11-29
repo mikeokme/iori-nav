@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>水利专区使用手记：从政务检索到项目平台的日常动线</title>
-  <meta name="description" content="水利与工程分组的业务动线：政务检索、资质核验、项目平台、计算出图与新同事接手检查单。">
+  <meta name="description" content="水利与工程分组的业务动线：政务检索、资质核验、项目平台、计算出图；附规范/水文/图集的分场景查询清单、PDF 与 CAD 处理流程、汇报材料做法和资料管理教训。">
   <link rel="canonical" href="https://821066.xyz/blog/posts/hydro-guide.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/tailwind.min.css">
@@ -25,41 +25,109 @@
     </nav>
 
     <div class="leading-7 text-[15px]"><h1 class='text-2xl sm:text-3xl font-bold mb-3'>水利专区使用手记：从政务检索到项目平台的日常动线</h1>
-<p class='my-2'>本站的「水利与工程」分组不是随便挂几个外链，而是按日常办业务的实际动线组织的：找政策文件、查质量安全信息、跑项目平台，三条线互不串味。这篇把动线拆开讲，顺带说明为什么导航站比收藏夹好用。</p>
+<p class='my-2'>本站的「水利与工程」分组不是随便挂几个外链，而是按日常办业务的实际动线组织：找政策文件、查质量安全信息、跑项目平台，三条线互不串味。这篇把动线拆开讲，也说明查规范、处理图纸、做汇报这些天天要干的活怎么做。</p>
 <h2 class='mt-8 mb-3 text-xl font-bold'>政务检索线：水利部 → 流域机构 → 专题库</h2>
 <p class='my-2'>这条线的核心逻辑是从总到分：</p>
 <ul class='list-disc pl-5 space-y-1.5 my-2'>
-<li><strong>水利部（www.mwr.gov.cn）</strong>：政策、公告、标准规范的总入口。查文件原文时先从这里确认出处，再去部门专题。</li>
-<li><strong>流域机构站</strong>（如沂沭泗局、淮河水利网 hrc.gov.cn）：涉及流域治理、调度、流域公告的业务，直接进流域站比在部级门户里翻要快得多。</li>
+<li><strong>水利部（www.mwr.gov.cn）</strong>：政策、公告、标准规范总入口。查原文先从这里确认出处，再去部门专题。</li>
+<li><strong>流域机构站</strong>（如沂沭泗局、淮河水利网 hrc.gov.cn）：流域治理、调度、公告类业务，直接进流域站比在部级门户翻快得多。</li>
 <li><strong>专题库</strong>：部里的定额标准、水资源公报类内容，按年度检索，引用时一定落到文号。</li>
 </ul>
-<p class='my-2'>经验值：流域内的项目材料、验收文件，九成能在流域站或部里的专题库找到原文；第三方转载站偶尔能省一步，但引用文号务必回到官方源核对。各政务入口的查法细节见 <a href=\"https://821066.xyz/blog/posts/water-government-info-guide.html\" target=\"_blank\" rel=\"noopener\" class='text-blue-600 dark:text-blue-400 hover:underline'>水利政务信息检索指南</a>。</p>
+<p class='my-2'>经验值：流域内的项目材料、验收文件，九成能在流域站或部里专题库找到原文；转载站偶尔能省一步，但引用文号务必回官方源核对。查法细节见 <a href="https://821066.xyz/blog/posts/water-government-info-guide.html" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>水利政务信息检索指南</a>。</p>
 <h2 class='mt-8 mb-3 text-xl font-bold'>质量安全线：安全证平台</h2>
-<p class='my-2'>「质量安全」子分类下的安全证平台（spjc.mwr.gov.cn 检索入口）用于查人员/单位的安全资质状态。做招投标、报审时，先在这里把对手方资质状态摸清，比事后翻合同快。这条线目前站点不多（1 个），但精而不用多——资质核验这种事，一个权威入口就够了。</p>
+<p class='my-2'>「质量安全」子分类下的安全证平台（spjc.mwr.gov.cn 检索入口）查人员/单位的安全资质状态。招投标、报审前先把对手方资质摸清，比事后翻合同快。这条线只 1 个站，但资质核验一个权威入口就够了。</p>
 <h2 class='mt-8 mb-3 text-xl font-bold'>项目平台线：淮工智慧平台</h2>
-<p class='my-2'>「项目平台」子分类挂着淮工智慧平台，属于集团内部的协作/数据类入口。这类内网站点导航站是最好用的——它没有稳定的外部域名可被搜索，全靠收藏和口令，放导航站里一条链接解决。</p>
+<p class='my-2'>「项目平台」子分类挂着淮工智慧平台，属于集团内的协作/数据入口。这类内网站点导航站最好用——没有稳定外部域名可被搜索，放一条链接解决。</p>
 <h2 class='mt-8 mb-3 text-xl font-bold'>计算与出图线：在线工具 + 表格方法</h2>
-<p class='my-2'>除了政务口，日常干活最耗时间的是计算和表格：水力计算、流量统计、成果图表。在线工具入口集中在 <a href=\"https://821066.xyz/blog/posts/water-engineering-online-tools.html\" target=\"_blank\" rel=\"noopener\" class='text-blue-600 dark:text-blue-400 hover:underline'>水利在线工具</a> 一文；台账类表格（流量统计、降雨场次、成果对比）的建模与校验方法见 <a href=\"https://821066.xyz/blog/posts/hydrology-spreadsheet-calc.html\" target=\"_blank\" rel=\"noopener\" class='text-blue-600 dark:text-blue-400 hover:underline'>水文学表格计算</a>。两条线配上政务线，基本覆盖一个业务水利工程师 80% 的日常检索场景。</p>
-<h2 class='mt-8 mb-3 text-xl font-bold'>新同事接手项目的第一周检查单</h2>
+<p class='my-2'>除政务口外，最耗时间的是计算和表格：水力计算、流量统计、成果图表。在线工具入口集中在 <a href="https://821066.xyz/blog/posts/water-engineering-online-tools.html" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>水利在线工具</a> 一文；台账类表格（流量统计、降雨场次、成果对比）的建模与校验方法见 <a href="https://821066.xyz/blog/posts/hydrology-spreadsheet-calc.html" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>水文学表格计算</a>。两条线配上政务线，基本覆盖业务水利工程师 80% 的日常检索。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>分场景清单：规范、水文、图集各查哪里</h2>
+<p class='my-2'>「查资料」太笼统，实际至少分三类，查法不同：</p>
+<h3 class='mt-6 mb-2 text-base font-semibold'>一、规范：先认编号体系，再查现行版</h3>
+<p class='my-2'>水利这行同时挂着四套标准体系：</p>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li><strong>国家标准（GB / GB/T）</strong>：如《防洪标准》GB 50201、《堤防工程设计规范》GB 50286，是全行业的底线要求。</li>
+<li><strong>水利行业标准（SL）</strong>：如《水利水电工程等级划分及洪水标准》SL 252、《水闸设计规范》SL 265，比国标更贴专业细节。</li>
+<li><strong>地方标准（DB XX/T）</strong>：省级水利厅或市场监管局发布，出了本省不适用。</li>
+<li><strong>企业标准 / 集团内部规定</strong>：只在本单位有效，引用时要注明发布单位，别当行业规范写。</li>
+</ul>
+<p class='my-2'>查法四步：先在标准全文公开系统按编号或关键词定位，确认「现行」状态和发布日期；再看替代关系（被哪一版代替、何时实施）；接着找条文原文，能在线看就不下载；最后在方案里写全「名称 + 编号 + 年份」，例如「《水闸设计规范》SL 265—2016」。少写年份是硬伤：同名规范隔几年就修订一次。</p>
+<p class='my-2'>一个反复踩的坑：网上流传的 PDF 大多是扫描版，<strong>条文说明和修订对照表经常缺页</strong>。要写「依据某条」就在原文核对条号，别信二手「条文摘编」，条号串位的概率不低。</p>
+<h3 class='mt-6 mb-2 text-base font-semibold'>二、水文：分清实时、年鉴、公报</h3>
+<p class='my-2'>水文数据最容易出的错不是查不到，而是<strong>拿错了口径</strong>：</p>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li><strong>实时水情</strong>：部级和流域机构的水情页面、各省水文局值班系统，快，但只有近期，历史序列查不到。</li>
+<li><strong>水文年鉴</strong>：按流域分卷、逐年成册，逐日逐时段的整编成果，做设计和复核的正式依据，但滞后一两年出版。</li>
+<li><strong>公报类</strong>：《水资源公报》《河流泥沙公报》这类年度成果，给区域总量和趋势，适合写背景，不适合当某场洪水的实测值。</li>
+</ul>
+<p class='my-2'>引用三件套一起写：站名（含站码）、时段、统计口径（日雨量还是面雨量、瞬时还是日均）。同一断面日均流量和瞬时最大值能差三成，写错不是笔误，是结论错。</p>
+<table class='w-full text-sm my-4 border-collapse'>
+<thead><tr class='bg-gray-100 dark:bg-gray-800'>
+<th class='border border-gray-300 dark:border-gray-600 px-2 py-1 text-left'>类型</th>
+<th class='border border-gray-300 dark:border-gray-600 px-2 py-1 text-left'>更新节奏</th>
+<th class='border border-gray-300 dark:border-gray-600 px-2 py-1 text-left'>适合用来干什么</th>
+</tr></thead>
+<tbody>
+<tr><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>实时水情</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>逐时/逐段，分钟级更新</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>汛期调度、预警判断、值班记录</td></tr>
+<tr><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>水文年鉴</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>年度，滞后一两年</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>设计计算、成果复核、频率分析</td></tr>
+<tr><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>水资源公报</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>年度</td><td class='border border-gray-300 dark:border-gray-600 px-2 py-1'>区域总量与趋势、写背景与形势</td></tr>
+</tbody>
+</table>
+<h3 class='mt-6 mb-2 text-base font-semibold'>三、图集与定型图：认编号，认来源</h3>
+<p class='my-2'>标准图集分两类：公开出版的国家建筑标准设计图集按「专业代号 + 序号」编号，可按编号检索；水利行业的定型图多数由流域或省院编制，只在内部流通。我的做法是建一张图集目录表，记编号、名称、适用专业、来源和本地存放位置。用的时候先查表，查不到再问，别每次从零搜。</p>
+<p class='my-2'>通用原则：<strong>能查到编号的才算查到</strong>。只有截图、没有编号和图名的图集，不要往正式图纸里套。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>图纸与文档处理：四道必经工序</h2>
+<p class='my-2'>水利项目资料八成是 PDF 和 CAD，处理不好时间全耗在格式转换上。四道工序：</p>
+<h3 class='mt-6 mb-2 text-base font-semibold'>1. PDF 拆分、合并、抽页</h3>
+<p class='my-2'>可研、初设这类册子动辄几百页，报审常要求按章节拆开。工具分三层：轻度操作浏览器打印成新 PDF；批量拆分合并用 PDF24、Stirling PDF（可自建在局域网，涉密册子不出内网）；命令行用 qpdf 一行拆一章。合并的坑：页码和页眉会全乱，合并完必须重编页码并核对目录，这步最容易跳过，也最容易被评审挑出来。</p>
+<h3 class='mt-6 mb-2 text-base font-semibold'>2. CAD 看图与轻改</h3>
+<p class='my-2'>不是每个工位都装了完整版 CAD。看图用 DWG TrueView（Autodesk 官方，只读但能测量、能打印、能转 PDF）；要改图可用中望、浩辰的轻量版，或开源 LibreCAD（DWG 支持有限）。跨版本打不开时用 ODA File Converter 转低版本，比找「破解转换器」安全，后者是恶意软件的常见载体。</p>
+<p class='my-2'>看图有个习惯值得养成：先在模型空间按图层关掉文字、标注、填充，只留主体线条再截图或打印。整图直接截，打出来一团黑。</p>
+<h3 class='mt-6 mb-2 text-base font-semibold'>3. 扫描件与 OCR</h3>
+<p class='my-2'>老图纸、批复文件、盖章签字件最终都要变成可检索的电子件。流程：扫描（300 dpi，纯文字 200 dpi 灰度足够）→ 纠偏裁边 → OCR → 校对关键字段。OCR 用本地 Tesseract 配中文语言包，免费可控；要识别表格就用带版面分析的工具（白描、ABBYY FineReader 这类）。</p>
+<p class='my-2'>扫描件体积也是坑：300 dpi 彩色 A4 一页两三 MB，一本册子几百 MB，邮件发不出。压体积用 Ghostscript 的 <code class='px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-sm'>-dPDFSETTINGS=/ebook</code> 一档，肉眼几乎无差，体积能降六七成。但<strong>盖章页、签字页不要压</strong>，那要拿去做法律效力，宁可单独存原图。</p>
+<h3 class='mt-6 mb-2 text-base font-semibold'>4. 归档命名</h3>
+<p class='my-2'>命名规则定死一条：<code class='px-1 py-0.5 bg-gray-100 dark:bg-gray-800 rounded text-sm'>项目简称-专业-文件类型-版本-日期</code>，例如「XX闸-水工-初设-V3-20261120」。版本号只增不减，别用「最终版2」「真的最终版」——我见过最惨的一次，交上去的是倒数第三版。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>新同事接手第一周的检查单</h2>
 <ul class='list-disc pl-5 space-y-1.5 my-2'>
 <li>第 1 天：把「政务检索线」三个入口收藏，跑一遍目标业务的文件检索；</li>
-<li>第 2~3 天：在安全证平台把本项目涉及的参建单位资质查一遍并留截图；</li>
-<li>第 4~5 天：内网项目平台走通登录和台账导出；把在线工具和表格模板配到自己的工位。</li>
+<li>第 2~3 天：在安全证平台把本项目参建单位资质查一遍并留截图；</li>
+<li>第 4~5 天：内网项目平台走通登录和台账导出，在线工具与表格模板配到工位。</li>
 </ul>
-<p class='my-2'>这样交接时不用再口头问一遍「XX 文件去哪查」——收藏夹记的是「我存了什么」，导航站记的是「我这类事去哪办」。</p>
-<h2 class='mt-8 mb-3 text-xl font-bold'>专区会继续长</h2>
-<p class='my-2'>如果你手头还有常用但没收录的水利业务站点（流域、水政、水资源、定额标准类），走「联系我们」页补进来，收录流程和全站一样过三道筛。</p>
-<h2 class='mt-8 mb-3 text-xl font-bold'>查规范：版本有效性是最大坑</h2>
-<p class='my-2'>查标准规范时最容易被坑的不是「找不到」，而是「找到了但版本已作废」：</p>
-<ul class='list-disc pl-5 space-y-1.5 my-2'>
-<li>先认系列号：GB 是国标、SL 是水利行业标准、CJ/T 是城建类，企业标准只在集团内有效；</li>
-<li>认准「现行」标识，再核对发布日期和实施日期——有些规范发布后实施日期滞后一年，过渡期内新旧版混用是常态；</li>
-<li>地方补充规定（省水利厅细则）查省级政务站，部级站查不到不代表没有。</li>
-</ul>
-<p class='my-2'>查不到原文时，先确认是不是查了旧版文号；实在没有原文，宁可问清出处再引用，别拿转载站的截图当依据。</p>
+<p class='my-2'>这样交接不用再问「XX 文件去哪查」——收藏夹记「我存了什么」，导航站记「这类事去哪办」。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>作废版本：查到了也可能白查</h2>
+<p class='my-2'>查标准最容易被坑的不是「找不到」，而是「找到了但版本作废」。三个补充判断：<strong>认准「现行」后还要核对实施日期</strong>，有些规范发布后实施日期滞后一年，过渡期内新旧混用是常态；<strong>地方补充规定</strong>查省级政务站，部级站查不到不代表没有；<strong>CJ/T 这类城建行业标准</strong>与 SL 系列管辖范围不同，别拿错系列。</p>
+<p class='my-2'>查不到原文先确认是不是查了旧版文号；实在没有，宁可问清出处再引用。评审会上被问「依据是哪一版」答不上来，等于没有依据。</p>
 <h2 class='mt-8 mb-3 text-xl font-bold'>文号核对的小习惯</h2>
-<p class='my-2'>引用任何文件进正式材料前，固定三件套：文件全称 + 文号 + 发布机构，三样齐了才写进报告。少一样，回头核对的成本翻倍。这套习惯放在周报、总结、台账里都通用。</p>
-<p class='my-2'>*本文 2026-11-12 更新 · 站点以官方当前域名/入口为准，失效请在联系我们反馈*</p></div>
+<p class='my-2'>引用任何文件进正式材料前，固定三件套：文件全称 + 文号 + 发布机构，三样齐了才写进报告。样子是「《水利工程建设项目验收管理规定》（水利部令第 30 号）」：名称带书名号、文号带令号、机构写全称，缺一项就得回去补。周报、总结、台账都通用。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>汇报材料：把技术结论翻译成领导能拍板的话</h2>
+<p class='my-2'>水利项目汇报的难点：内容全是技术，听的人要的是判断。材料结构固定成四段，一页一个结论：</p>
+<ol class='list-decimal pl-6 space-y-1.5 my-2'>
+<li><strong>第一页只放结论</strong>：项目什么状态、要领导定什么、不定会怎样。三句话、八十个字以内。这页写不出来，说明你自己还没想清楚。</li>
+<li><strong>第二页放关键数字</strong>：投资、工期、工程量、影响范围，四到六个数，每个标来源。领导记不住图，但记得住「差 1200 万」。</li>
+<li><strong>中间是依据</strong>：方案比选、计算结论、规范条文。这部分给专业听众看，能略过但不能没有——被问到时翻得到，比当场解释强。</li>
+<li><strong>最后一页放风险和下一步</strong>：写清「按建议方案推进，最近要办的三件事和时间点」。汇报的落点永远是人要干什么。</li>
+</ol>
+<p class='my-2'>制图几条硬规矩：正文不小于 18 磅、一页不超过三条要点、图统一配色、图注写清数据来源。表格数字保留位数要一致。汇报前做两件事：投到实际会场屏幕过一遍（投影偏色会吃掉浅灰线），把 PPT 导出一份 PDF 备用——会场电脑缺字体、版本不兼容是常事。</p>
+<p class='my-2'>一条软经验：技术汇报里最值钱的不是计算结果，是<strong>你排除掉的方案和理由</strong>。只讲推荐方案，听的人会怀疑你没比选。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>资料管理：四条用返工换来的教训</h2>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li><strong>不要用聊天记录和邮箱当存储</strong>。文件发出去容易，找回来难。定一条规矩：进入正式流程的文件必须落到项目目录一份，聊天里只发路径。我吃过亏——三个月后要改版，翻遍邮箱才找到附件，中间那版改动全丢了。</li>
+<li><strong>一个项目一个根目录，按阶段分，不按人分</strong>。按人分（张三文件夹、李四文件夹）在交接时必然崩，谁也不知道某份文件在谁那儿。按「前期-初设-施工图-竣工」分阶段，阶段内按专业分，找东西的人不用认识人。</li>
+<li><strong>原始资料只读</strong>。测量原始数据、批复原件、纪要扫描件进目录后设只读，加工过的另存到「成果」目录，免得出争议说不清哪个是原件。</li>
+<li><strong>备份按 3-2-1 做</strong>。三份副本、两种介质、一份异地。项目周期长的尤其要做，硬盘坏掉是概率问题不是运气问题。具体做法见 <a href="https://821066.xyz/blog/posts/personal-data-backup-sync" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>个人数据备份与同步</a>。</li>
+</ul>
+<p class='my-2'>最后是习惯：每周五花二十分钟把本周文件按命名规则归位、删掉临时文件，省的是半年后找文件的两小时。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>专区会继续长</h2>
+<p class='my-2'>手头还有常用但没收录的水利业务站点（流域、水政、水资源、定额标准类），走「联系我们」页补进来，收录流程和全站一样过三道筛。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>相关导航</h2>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li><a href="https://821066.xyz/blog/posts/water-government-info-guide" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>水利政务信息去哪查：部委、流域机构与地方平台的检索路线</a></li>
+<li><a href="https://821066.xyz/blog/posts/water-engineering-online-tools" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>水利工程人必备的在线工具清单：从水文查询到规范检索</a></li>
+<li><a href="https://821066.xyz/blog/posts/hydrology-spreadsheet-calc" target="_blank" rel="noopener" class='text-blue-600 dark:text-blue-400 hover:underline'>用电子表格做水文水力计算：频率分析、流量推求与水量平衡</a></li>
+</ul>
+<p class='my-2'>——醉生梦死导航维护者</p>
+<p class='my-2'>*本文 2026-11-29 更新 · 站点以官方当前域名/入口为准，失效请在联系我们反馈*</p></div>
+    <p class="mt-8 text-sm"><a href="/blog/" class="text-blue-600 dark:text-blue-400 hover:underline">← 返回博客列表</a> · <a href="/" class="text-blue-600 dark:text-blue-400 hover:underline">醉生梦死导航首页</a></p>
     <footer class="mt-12 pt-6 border-t border-gray-200 dark:border-gray-700 text-sm text-gray-500 dark:text-gray-400">
       <div class="flex flex-wrap gap-x-4 gap-y-1">
         <a href="/" class="hover:text-blue-600">首页</a>

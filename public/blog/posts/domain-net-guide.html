@@ -4,7 +4,7 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>域名、邮箱、网络工具怎么搭：一套完整动线</title>
-  <meta name="description" content="注册→收信→验证→检测四步动线：域名看总成本、主力/临时邮箱隔离、代理一套用到稳、上线前必做 DNS 泄漏自检。">
+  <meta name="description" content="注册→收信→验证→检测四步动线：域名看总成本、A/CNAME/MX/TXT 解析记录各干什么、自有域名邮箱怎么搭、DNS 故障五步排查、上线前必做 DNS 泄漏自检。">
   <link rel="canonical" href="https://821066.xyz/blog/posts/domain-net-guide.html">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/tailwind.min.css">
@@ -31,6 +31,46 @@
 <p class='my-2'>2. <strong>WHOIS 隐私是否免费</strong>：Porkbun、Spaceship 都把隐私保护做成了默认免费，省一笔；</p>
 <p class='my-2'>3. <strong>免费域名站</strong>（frip、netlib.re 等）：适合测试、内网穿透、个人博客试水，<strong>不适合主品牌站</strong>——免费后缀信任度低、随时可能回收。</p>
 <blockquote class='my-4 p-4 bg-gray-50 dark:bg-gray-800 border-l-4 border-blue-500 text-sm text-gray-600 dark:text-gray-300'>经验值：主站域名选 TLD（.com/.xyz），工具、测试、子项目用免费/低价后缀，成本差一个数量级。</blockquote>
+<h2 class='mt-8 mb-3 text-xl font-bold'>域名解析实操：A、CNAME、MX 记录各干什么</h2>
+<p class='my-2'>买完域名只是第一步，真正让域名「干活」的是 DNS 解析记录。日常打交道最多的四种：</p>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li><strong>A 记录</strong>：把域名指向一个 IPv4 地址。站点部署在云服务器上、或托管平台给你分配了 IP，就填 A 记录。TTL（缓存时长）默认 3600 秒即可，调试验证期可临时降到 300–600 秒，稳定后调回去；</li>
+<li><strong>CNAME 记录</strong>：把域名指向另一个域名。GitHub Pages、Vercel、Cloudflare Pages 这类静态托管给的一般是 CNAME 目标（如分配的 xxx.pages.dev、xxx.netlify.app 域名）。注意根域（不带 www 的裸域）很多 DNS 服务不允许挂 CNAME，要用 A 记录或 ALIAS/ANAME 方式处理；</li>
+<li><strong>MX 记录</strong>：决定发往 @yourdomain.com 的邮件交给哪台服务器收。MX 值是「优先级 + 服务器域名」，数字越小优先级越高。配邮箱前 MX 必须先生效，MX 不对，任何信都收不到；</li>
+<li><strong>TXT 记录</strong>：看着不起眼，作用最大——域名所有权验证、以及邮箱发信的 SPF、DKIM、DMARC 三件套全靠 TXT。自有域名发的信总进对方垃圾箱，十有八九是 SPF/DKIM 没配好。</li>
+</ul>
+<table class='my-4 w-full text-sm'>
+<thead><tr class='bg-gray-50 dark:bg-gray-800'><th class='p-2 text-left'>记录类型</th><th class='p-2 text-left'>指向什么</th><th class='p-2 text-left'>典型用途</th></tr></thead>
+<tbody>
+<tr><td class='p-2 border-t border-gray-200 dark:border-gray-700'>A</td><td class='p-2 border-t border-gray-200 dark:border-gray-700'>IPv4 地址</td><td class='p-2 border-t border-gray-200 dark:border-gray-700'>服务器直连、根域解析</td></tr>
+<tr><td class='p-2 border-t border-gray-200 dark:border-gray-700'>AAAA</td><td class='p-2 border-t border-gray-200 dark:border-gray-700'>IPv6 地址</td><td class='p-2 border-t border-gray-200 dark:border-gray-700'>IPv6 支持，与 A 记录并存</td></tr>
+<tr><td class='p-2 border-t border-gray-200 dark:border-gray-700'>CNAME</td><td class='p-2 border-t border-gray-200 dark:border-gray-700'>另一个域名</td><td class='p-2 border-t border-gray-200 dark:border-gray-700'>静态托管、CDN 接入</td></tr>
+<tr><td class='p-2 border-t border-gray-200 dark:border-gray-700'>MX</td><td class='p-2 border-t border-gray-200 dark:border-gray-700'>邮件服务器域名 + 优先级</td><td class='p-2 border-t border-gray-200 dark:border-gray-700'>自有域名收信</td></tr>
+<tr><td class='p-2 border-t border-gray-200 dark:border-gray-700'>TXT</td><td class='p-2 border-t border-gray-200 dark:border-gray-700'>任意文本</td><td class='p-2 border-t border-gray-200 dark:border-gray-700'>所有权验证、SPF/DKIM/DMARC</td></tr>
+</tbody>
+</table>
+<p class='my-2'>实操顺序：先在托管平台/邮箱服务商处拿到记录值 → 到 DNS 面板逐条添加 → 用 <code>nslookup -type=MX yourdomain.com</code> 或 dig 验证生效 → 再做下一步。改记录后别急着重测，TTL 没过期前本地可能还缓存旧值，测出来的「不生效」未必是真不生效。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>自有域名邮箱：怎么搭、为什么比免费邮箱可信</h2>
+<p class='my-2'>搭法三条路，按投入从低到高：</p>
+<p class='my-2'>1. <strong>转发方案</strong>：Cloudflare Email Routing 或 ImprovMX 免费把 hello@yourdomain.com 转发到你的 Gmail/Outlook，只收不发（发信可在 Gmail 里加「以其他地址发送」，配合对应 SMTP 中继）；</p>
+<p class='my-2'>2. <strong>免费邮箱托管</strong>：Zoho Mail 免费版支持自有域名收发，个人博客、小站点的对外联络邮箱够用；</p>
+<p class='my-2'>3. <strong>付费托管 / 自建</strong>：对可靠性有要求就上付费托管；自建（Postfix + Dovecot）不建议新手——IP 信誉、反向解析（PTR）、DKIM 一套下来维护成本远超预期，自建 IP 冷启动还很难过对方的垃圾邮件过滤。</p>
+<p class='my-2'>为什么自有域名邮箱更可信？三点：一是<strong>品牌一致</strong>——发件人 @yourdomain.com 与网站域名对得上，收件方能直接验证你就是这个站的人；二是<strong>可控</strong>——免费邮箱账号被封、被回收，历史邮件和联系人全部断掉，域名在你手里，邮箱就在；三是<strong>可验证</strong>——SPF/DKIM/DMARC 配齐后邮件带密码学签名，比裸发邮件更能通过对方的垃圾箱过滤。反过来，用免费邮箱做正式商务往来，可信度天然低一档，也更容易被对方网关直接拦截。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>DNS 常见故障排查：五步定位</h2>
+<p class='my-2'>「配了不生效」「网站突然打不开」这类问题，按顺序查：</p>
+<p class='my-2'>1. <strong>查权威返回</strong>：dig/nslookup 查域名授权服务器（NS）的返回结果，和 DNS 面板里配的值逐字比对。多一个空格、少一个句点都是错，CNAME 值漏末尾句点在某些面板会拼成错误的域名；</p>
+<p class='my-2'>2. <strong>分清「没生效」和「本地缓存」</strong>：换设备/换网络再测，或用在线多节点 DNS 检测工具看各地解析结果。本地缓存没过期，怎么刷新都是旧值；</p>
+<p class='my-2'>3. <strong>查冲突记录</strong>：同一个名字下 CNAME 与其他记录不能共存，很多「配了没反应」是面板里还留着一条没删的旧 A 记录；</p>
+<p class='my-2'>4. <strong>看 NS 是否指对</strong>：域名 NS 没切到托管平台（比如 Cloudflare 分配的两条 NS），改再多记录也白改，用 whois 或 NS 查询确认 NS 指向；</p>
+<p class='my-2'>5. <strong>检查 DNSSEC</strong>：开着 DNSSEC 又在换 DNS 服务商时处理不当，会出现签名验证失败、整个域不解析的情况。过渡期要么正确迁移 DS 记录，要么先关掉 DNSSEC 再迁。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>隐私与安全注意点</h2>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li>WHOIS 隐私保护务必开启：注册信息公开可查后，垃圾邮件和钓鱼邮件会明显变多；</li>
+<li>管域名的邮箱和日常注册小网站的邮箱分开——那个邮箱被盗，域名跟着丢；</li>
+<li>域名注册商账号开两步验证，TOTP 应用优于短信验证码，注册商账号是域名唯一的生命线；</li>
+<li>邮箱防线：转发规则定期过一遍，被恶意植入的转发规则是邮件劫持的常见手法；DMARC 先用 p=none 观察一段时间，确认没有误伤再升到 p=quarantine / reject；</li>
+<li>续费开自动续费 + 日历提醒双保险：域名过期先过宽限期再进赎回期，赎回费用可能上千元，比正常续费贵一个数量级。</li>
+</ul>
 <h2 class='mt-8 mb-3 text-xl font-bold'>第二步：注册收信，临时邮箱分开用</h2>
 <p class='my-2'>「邮箱服务」收的是 Gmail / Outlook 两个主力日常邮箱；「临时邮箱」子类 6 个入口（linshiyouxiang.net、2925 无限邮、etempmail 等）则专用于<strong>注册不常管的站</strong>：</p>
 <ul class='list-disc pl-5 space-y-1.5 my-2'>
@@ -51,8 +91,20 @@
 <p class='my-2'>2. IP 与地理位置一致性核对；</p>
 <p class='my-2'>3. 浏览器指纹抽查（防账号被指纹识别关联）。</p>
 <p class='my-2'>「账号验证」子类的接码平台仅用于<strong>自有账号的多因子验证</strong>，任何代验、买卖账号类用途请自行评估合规风险。</p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>常见问题速答</h2>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li>解析改了多久生效？取决于 TTL：默认 3600 秒就是最长约 1 小时，权威服务器通常几分钟内已经更新，别把缓存旧值当成没生效；</li>
+<li>裸域和 www 要分开配吗？要，它们是两条独立记录。常见做法：www 用 CNAME 挂到主域，主域用 A 记录或 ALIAS；</li>
+<li>域名在 A 家注册、DNS 托管在 B 家，行吗？行，把 NS 改指向 B 即可，但换 DNS 服务商时注意 DNSSEC 迁移和老记录核对，漏一条就是一次宕机。</li>
+</ul>
 <h2 class='mt-8 mb-3 text-xl font-bold'>一句话原则</h2>
-<p class='my-2'><strong>主域名省钱不省质量，主力/临时邮箱隔离风险，代理方案一套用到稳，上线前必跑泄漏检测。</strong></p>
+<p class='my-2'><strong>主域名省钱不省质量，解析记录按 A/CNAME/MX/TXT 各司其职，主力/临时邮箱隔离风险，代理方案一套用到稳，上线前必跑泄漏检测。</strong></p>
+<h2 class='mt-8 mb-3 text-xl font-bold'>相关导航</h2>
+<ul class='list-disc pl-5 space-y-1.5 my-2'>
+<li><a href='https://821066.xyz/blog/posts/custom-domain-email-setup' class='text-blue-600 dark:text-blue-400 hover:underline'>自有域名邮箱搭建指南</a>：MX、SPF、DKIM 的完整配置步骤</li>
+<li><a href='https://821066.xyz/blog/posts/account-security-checklist' class='text-blue-600 dark:text-blue-400 hover:underline'>账号安全自查清单</a>：两步验证、邮箱隔离的落地做法</li>
+</ul>
+<p class='my-2'>——醉生梦死导航维护者</p>
 <p class='my-2'>*本文 2026-10-03 更新 · 网络与账号类工具请遵守当地法律法规，内容以工具方当前政策为准*</p></div>
     <footer class="mt-12 pt-6 border-t border-gray-200 dark:border-gray-700 text-sm text-gray-500 dark:text-gray-400">
       <div class="flex flex-wrap gap-x-4 gap-y-1">

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>把重复活儿交给自动化：脚本、定时任务与 AI 的组合拳 · 醉生梦死导航</title>
-<meta name="description" content="每周每天重复的机械活其实都值当自动化一次。给一个「值不值得」的判断法，加上低代码到 AI 编排三档工具从易到难的路线。">
+<meta name="description" content="重复的机械活都值当自动化一次，但先得判断值不值。给一张四象限判断表、一份不值得自动化的反清单，四个从零跑通的实例，以及路径、编码、权限和维护成本的踩坑清单。">
 <link rel="canonical" href="https://821066.xyz/blog/posts/automate-repetitive-work">
 </head>
 <body>
@@ -12,14 +12,33 @@
 <article>
 <h1>把重复活儿交给自动化：脚本、定时任务与 AI 的组合拳</h1>
 <p class="meta">2026-11-01 · 开发与云服务 · 「醉生梦死导航」维护者</p>
-<p>每周、每天重复干的那些机械活——批量改文件名、格式转换、定点抓个数据、汇总生成一份报告——其实都值当自动化一次，做一次省以后无数次。难点从来不是「会不会写脚本」，而是判断「哪些活真的值得」。这篇给一个简单的判断法，加上一条从低代码到 AI 编排、由易到难的工具路线。</p>
+<p>每周、每天重复干的那些机械活——批量改文件名、格式转换、定点抓个数据、汇总生成一份报告——其实都值当自动化一次，做一次省以后无数次。难点从来不是「会不会写脚本」，而是判断「哪些活真的值得」。这篇给一个判断法，一条从低代码到 AI 编排的路线，再补四个从零跑通的例子和几个必定会踩的坑。</p>
 <h2>先判断：什么活值得自动化</h2>
 <p>两条线，满足越多越优先做：</p>
 <ul>
 <li><strong>重复次数 × 每次耗时</strong> 够大：哪怕每次就 5 分钟，一年做下来也是十几小时，值得；</li>
-<li><strong>出错代价</strong> 高：手敲容易错、且错了不易发现（比如拼报表、改一批文件名），自动化能把错误率压到接近零。</li>
+<li><strong>出错代价</strong> 高：手敲容易错、且错了不易发现（比如拼报表、改文件名），自动化能把错误率压到接近零。</li>
 </ul>
-<p>两个都沾的活最先做。反过来，一辈子只做一次的活，手工干最快，别为它写脚本。</p>
+<p>把这两条摊开就是一张四象限表，花五分钟把活往里填，优先级自然就出来了：</p>
+<table>
+<thead>
+<tr><th></th><th>出错代价高</th><th>出错代价低</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>频率高</strong></td><td>最优先：报表汇总、批量改名、对账、定期备份</td><td>随手做：定时提醒、自动归档下载目录</td></tr>
+<tr><td><strong>频率低</strong></td><td>值得写但别过度投入：年度申报、批量导入</td><td>手工干：一次性格式转换、搬家整理</td></tr>
+</tbody>
+</table>
+<h2>什么不值得自动化：一份反清单</h2>
+<p>自动化的成本不只是写脚本那两小时，还得一直养着它。这几种直接劝退：</p>
+<ul>
+<li><strong>只做一次的活</strong>：写脚本加调试往往比手工还慢，做完就作废；</li>
+<li><strong>流程本身还在变</strong>：规则一周改三次，脚本刚跑通就得重写；</li>
+<li><strong>判断标准说不清</strong>：比如「挑出写得好的那几篇」，标准写不下来，交给 AI 也一样做不好；</li>
+<li><strong>依赖别人的界面且对方频繁改版</strong>：靠点按钮的流程最脆，改个位置就全崩，除非对方有 API；</li>
+<li><strong>出错后果不可逆又没有人工闸门</strong>：批量删文件、群发邮件、批量下单，即使自动化了也要留一步确认。</li>
+</ul>
+<p>一句话：<strong>自动化适合「规则稳定 + 高频 + 容错成本高」的活</strong>。规则不稳时，先把规则写清楚，比先写脚本有用。</p>
 <h2>三档工具，从易到难</h2>
 <table>
 <thead>
@@ -31,24 +50,75 @@
 <tr><td>高</td><td>AI 编排多步流程</td><td>环节多、要「判断」</td><td>抓数据→清洗→算指标→写周报→推送</td></tr>
 </tbody>
 </table>
-<p>原则：能用低档解决的，别上高档。脚本越长越难维护，能拆成三个小脚本，就别写一个大一统脚本。</p>
+<p>原则：能用低档解决的别上高档。脚本越长越难维护，能拆成三个小的，就别写大一统的。</p>
+<h2>实例一：下载目录自动归位</h2>
+<p>最典型的「一天好几次」的活：按扩展名把文件分到「文档 / 图片 / 安装包 / 压缩包」几个子目录，重名不覆盖，30 天前的自动清掉。</p>
+<p>Windows 不装任何东西也能做，存成 <code>tidy-downloads.ps1</code>：</p>
+<ol>
+<li>先定映射表：<code>$map = @{'.pdf'='文档'; '.jpg'='图片'; '.exe'='安装包'; '.zip'='压缩包'}</code>；</li>
+<li><code>Get-ChildItem $env:USERPROFILE\Downloads -File</code> 只取文件、不递归，避免动到子目录；</li>
+<li>取 <code>$_.Extension.ToLower()</code> 查表得目标目录，不存在就 <code>New-Item -ItemType Directory</code> 建，然后 <code>Move-Item</code>；</li>
+<li>重名时在文件名后拼 <code>Get-Date -Format 'yyyyMMdd-HHmmss'</code>，别直接覆盖；</li>
+<li>清理旧文件用 <code>Where-Object { $_.LastWriteTime -lt (Get-Date).AddDays(-30) }</code>。</li>
+</ol>
+<p>关键是<strong>先加 <code>-WhatIf</code> 空跑</strong>。它会打印「将要做什么」但不动手，对得上预期再去掉。定时用「任务计划程序」：触发器每天 9:00，操作指向 <code>powershell.exe</code>，参数 <code>-NoProfile -ExecutionPolicy Bypass -File C:\scripts\tidy-downloads.ps1</code>。三个参数都别省——<code>-NoProfile</code> 避免加载个人配置，<code>-ExecutionPolicy Bypass</code> 防止脚本被策略拦下。</p>
+<p>macOS 和 Linux 换成 shell 即可：<code>find ~/Downloads -maxdepth 1 -type f -name '*.pdf' -exec mv {} ~/Documents/PDF/ \;</code>，定时用 <code>crontab -e</code> 加一行 <code>0 9 * * *</code>。</p>
+<h2>实例二：十几张 Excel 汇总成一张总表</h2>
+<p>月末收各科室的报表，格式一样、表头一样，就是文件多。手工粘贴二十次又慢又必错，用 pandas 一次性解决，以后每月复用：</p>
+<ol>
+<li>装环境：<code>python -m pip install pandas openpyxl</code>，openpyxl 是读 xlsx 的引擎，不装会报错；</li>
+<li><code>glob.glob('报表/*.xlsx')</code> 拿文件清单，跳过 <code>~$</code> 开头的临时锁文件，读它会直接抛异常；</li>
+<li>循环 <code>pd.read_excel(f)</code>，每张表加一列「来源文件」存文件名，出问题能溯源；</li>
+<li><code>pd.concat(frames, ignore_index=True)</code> 拼起来，再 <code>to_excel('汇总.xlsx', index=False)</code>。</li>
+</ol>
+<p>真正翻车的不是代码，是数据不规整：表头在第 3 行、合并单元格、数字存成文本、日期有「2026.11.1」和「2026/11/01」两种写法。办法是先挑三份人工看一遍，把脏数据的样子列出来再写清洗规则。<code>header=2</code> 处理表头偏移，<code>dtype=str</code> 先全按文本读再转型，比让 pandas 猜稳。</p>
+<h2>实例三：每天定点抓一个数据攒成趋势表</h2>
+<ul>
+<li>对方有 API 或返回 JSON 的接口就用它，浏览器的 F12 → Network 面板里翻一下常能找到；</li>
+<li>只有网页的，<code>requests</code> 取 HTML，<code>BeautifulSoup</code> 定位节点。选择器按 id 或 data 属性来，别用「第 3 个 div 下的第 2 个 span」，样式一改就废；</li>
+<li>结果以追加方式写 CSV（<code>open(..., 'a')</code>），覆盖式写入会把历史冲掉；</li>
+<li>请求带 <code>User-Agent</code>，两次之间 <code>time.sleep(2)</code>，失败重试 3 次并记日志。别高频打人家服务器，容易被封 IP。</li>
+</ul>
+<p>跑在常开的机器上（旧笔记本、树莓派、几十块一个月的 VPS），别放主力机——休眠、重启会让任务悄悄断掉，一个月后才发现数据缺了一段。</p>
+<h2>实例四：定时提醒与例行清单</h2>
+<p>不是所有自动化都要写代码。周期性提醒用系统自带的就够：Windows 的任务计划配 <code>msg</code> 或 BurntToast 模块弹通知；手机用日历的重复事件，设「每月最后一个工作日」这种相对规则比记日期靠谱；要发到群里就用 IM 机器人的 Webhook，一条 <code>curl</code> POST 即可。这类活投入最小、见效最快，适合当第一个练手。</p>
 <h2>办公里的真实例子（不写代码也能做一半）</h2>
 <ul>
-<li><strong>批量改文件名</strong>：多数系统和工具有「按序号 / 日期 / 内容」批量重命名，比手敲快十倍；</li>
-<li><strong>表格清洗</strong>：把「导出的一坨数据」整理成规整表（去空行、拆列、统一格式），固定套路写成一次性的，下次直接复用；</li>
-<li><strong>定期汇总</strong>：每天 / 每周自动抓几个固定来源的数据，拼成一张表——这是脚本最值钱的场景；</li>
-<li><strong>报告生成</strong>：数据在表里，报告套一个固定模板，让程序把数填进去，人只写结论那几行。</li>
+<li><strong>批量改文件名</strong>：资源管理器选中一批按 F2 即可按序号重命名；更复杂的用 PowerToys 的 PowerRename，支持正则和查找替换，还能预览；</li>
+<li><strong>表格清洗</strong>：Excel 的「分列」「删除重复项」「Power Query」三件套能解决大半问题。Power Query 的步骤可保存，下月新数据点一下刷新就重跑；</li>
+<li><strong>报告生成</strong>：数据在表里、报告套固定模板，让程序填数，人只写结论那几行。Word 用邮件合并，HTML 套字符串模板。</li>
 </ul>
+<h2>踩坑清单：路径、编码、权限</h2>
+<ul>
+<li><strong>相对路径</strong>：脚本里写 <code>./data/x.csv</code>，编辑器里跑得好好的，换到任务计划就找不到文件——工作目录不一样。改成基于脚本位置拼绝对路径，Python 里用 <code>Path(__file__).parent / 'data' / 'x.csv'</code>；</li>
+<li><strong>空格和中文</strong>：命令行里带空格的路径必须加引号，否则被当成两个参数；</li>
+<li><strong>编码</strong>：Windows 默认常是 GBK，读 UTF-8 的 CSV 会乱码。Python 显式写 <code>encoding='utf-8-sig'</code>（带 BOM 的 Excel 导出 CSV 用这个最稳）；PowerShell 5.1 输出中文到文件默认 UTF-16，要看就指定 <code>-Encoding utf8</code>；</li>
+<li><strong>换行符</strong>：Windows 是 CRLF、Linux 是 LF。CSV 用 <code>newline=''</code> 打开写入能避免多出空行；脚本从 Windows 拷到 Linux 跑不起来，多半是 CRLF 惹的，用 <code>dos2unix</code> 转一下；</li>
+<li><strong>权限</strong>：写受保护目录、读网络共享、跨用户读文件，都可能因权限不够静默失败。涉及网络盘时先复制到本地再处理，比调权限省事；</li>
+<li><strong>环境不一致</strong>：手敲用的是装好一堆库的环境，任务计划用的是系统默认环境。在脚本里写死解释器绝对路径，或用虚拟环境并在任务里激活。</li>
+</ul>
+<h2>自动化的隐藏成本：维护</h2>
+<p>写脚本花两小时，养它可能花二十小时。设计时就留好后路：</p>
+<ul>
+<li><strong>必须有日志</strong>：至少记「几点开始、处理几个、失败几个」。没有日志的脚本是黑盒，出问题只能靠猜；</li>
+<li><strong>失败要通知到你</strong>：任务计划里配失败发邮件，或让脚本异常时往 IM 推一条。静默失败的自动化比没有自动化更危险，因为你以为它在干活；</li>
+<li><strong>依赖会过期</strong>：Python 升级、库改 API、对方网页改版、证书过期。尽量选主流稳定的库，少用冷门包；</li>
+<li><strong>别无人看管地改数据</strong>：涉及删除、覆盖的先写副本，跑一周确认无误再放开。</li>
+</ul>
+<h2>什么时候该上 AI</h2>
+<p>脚本擅长「规则明确、重复执行」，卡住的往往是「这一步要判断」。典型三类：非结构化转结构化（从邮件、合同里提「客户名、金额、日期」）、写一段人话（数据算完变成能发出去的周报）、分类打标（几千条记录按内容分到十几个类目）。</p>
+<p>做法是把它嵌进脚本的一个环节，而不是让 AI 接管整条流程。脚本负责抓数据和落盘，中间调一次模型接口把文本转成 JSON，拿到结果继续往下算。这样出错时你能看到输入是什么、错在哪，而不是整条链路黑箱。</p>
+<p>有一条要提前想清楚：把数据发给外部模型，等于交出去一次。客户名单、身份证号、合同金额这类，要么脱敏后再发，要么用本地部署的模型。</p>
 <h2>上手路线（别一步到位）</h2>
 <ol>
 <li>挑「重复次数最多」的那一个活，先手工做一遍，把步骤写下来；</li>
 <li>把步骤翻译成最笨的办法（哪怕一条命令、一个循环），先让它跑通；</li>
-<li>加「定时」（系统的任务计划 / crontab），让它自己按时跑；</li>
+<li>加「定时」（任务计划 / crontab），让它自己按时跑；</li>
 <li>跑稳了，再考虑接 AI 去处理其中需要「判断 / 写话」的环节；</li>
-<li>任何自动化都留一条「出问题时能手动兜底」的退路，别完全依赖它。</li>
+<li>任何自动化都留一条「出问题时能手动兜底」的退路。</li>
 </ol>
 <h2>安全上要多一句嘴</h2>
-<p>自动化脚本里经常带着账号、密钥、路径，它跑在你机器上，等于给这些密钥「开了权限」。所以：密钥别硬写进还能提交、能分享的脚本里，能用环境变量就别明文；能给自动发出去的流程，加一个人工「看一眼再发」的确认，别一键全自动直发。省事和安全，往往就差这一步。</p>
+<p>自动化脚本里常带着账号、密钥、路径，它跑在你机器上，等于给这些密钥开了权限。所以：密钥别硬写进还能提交、能分享的脚本，能用环境变量就别明文；能自动发出去的流程加一道人工确认，别一键全自动直发。跑自动化的那台机器本身也要干净——它常年开着、挂着权限、存着凭据，一旦被入侵等于把钥匙串交出去。</p>
 <h2>相关导航</h2>
 <ul>
 <li><a href="https://821066.xyz/blog/posts/ai-tools">AI 工具按场景搭配</a>：把「需要判断」的环节交给 AI 时，该选哪类工具</li>
